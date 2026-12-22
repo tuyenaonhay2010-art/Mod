@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.autobuilder.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "LocalPlayerAccessor",
+    "LocalPlayerMixin",
+    "MultiPlayerGameModeMixin",
+    "PlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

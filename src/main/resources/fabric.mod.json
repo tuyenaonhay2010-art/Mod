@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "autobuilder",
+  "version": "1.2.0",
+  "name": "AutoBuilder",
+  "description": "Tự xây schematic, giàn giáo tạm, lấy đồ từ rương/shulker, đặt redstone đúng hướng (gồm EasyRedstone của PilinHead, CC0).",
+  "authors": ["AutoBuilder", "PilinHead (EasyRedstone, CC0-1.0)"],
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.autobuilder.AutoBuilderClient"] },
+  "mixins": ["easyredstone.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
