@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "autobuilder",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "name": "AutoBuilder",
   "description": "Tự xây schematic, giàn giáo tạm, lấy đồ từ rương/shulker, đặt redstone đúng hướng (gồm EasyRedstone của PilinHead, CC0).",
   "authors": ["AutoBuilder", "PilinHead (EasyRedstone, CC0-1.0)"],

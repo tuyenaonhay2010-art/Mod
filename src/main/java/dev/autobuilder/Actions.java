@@ -27,7 +27,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /** Thao tác cấp thấp: nhìn, cầm đồ, đặt, phá. Mọi thông số đọc trực tiếp từ Config mỗi lần gọi. */
-final class Actions {
+public final class Actions {
     private static final Set<String> CHECKED =
             Set.of("facing", "axis", "half", "face", "rotation", "hanging", "attachment", "orientation", "type");
     private static volatile boolean ownPlacement;
@@ -37,13 +37,13 @@ final class Actions {
     record Aim(float yaw, float pitch) {}
 
     /** True trong lúc chính BuildTask đặt khối (mixin không can thiệp xoay/đổi item). */
-    static boolean isOwnPlacement() { return ownPlacement; }
+    public static boolean isOwnPlacement() { return ownPlacement; }
 
     double reach() { return Config.get().range; }
 
     private LocalPlayer player() { return mc.player; }
 
-    static boolean matches(BlockState have, BlockState want) {
+    public static boolean matches(BlockState have, BlockState want) {
         if (have.getBlock() != want.getBlock()) return false;
         for (Property<?> p : want.getProperties()) {
             if (!CHECKED.contains(p.getName())) continue;
@@ -54,7 +54,7 @@ final class Actions {
     }
 
     /** Hướng "mặt" của khối nếu có (piston, hopper, observer, dispenser...). */
-    static Direction facingOf(BlockState st) {
+    public static Direction facingOf(BlockState st) {
         if (st.hasProperty(BlockStateProperties.FACING)) return st.getValue(BlockStateProperties.FACING);
         if (st.hasProperty(BlockStateProperties.FACING_HOPPER)) return st.getValue(BlockStateProperties.FACING_HOPPER);
         if (st.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return st.getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -169,7 +169,7 @@ final class Actions {
             {45, 0}, {135, 0}, {-135, 0}, {-45, 0}};
 
     /** Tìm góc nhìn để getStateForPlacement ra trạng thái thoả accept. Thử góc hiện tại trước. */
-    static float[] solveLook(LocalPlayer player, ItemStack stack, BlockHitResult hit, Predicate<BlockState> accept) {
+    public static float[] solveLook(LocalPlayer player, ItemStack stack, BlockHitResult hit, Predicate<BlockState> accept) {
         if (!(stack.getItem() instanceof BlockItem bi)) return null;
         return solveLook(player, stack, hit, bi.getBlock(), accept);
     }

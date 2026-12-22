@@ -1,6 +1,12 @@
 package dev.autobuilder.mixin;
 
-import dev.autobuilder.*;
+import dev.autobuilder.Actions;
+import dev.autobuilder.Config;
+import dev.autobuilder.EasyHopper;
+import dev.autobuilder.PlacementSpoofer;
+import dev.autobuilder.RotationState;
+import dev.autobuilder.SchematicHook;
+import dev.autobuilder.SmartPlacer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;

@@ -2,6 +2,7 @@ package dev.autobuilder;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -45,7 +46,7 @@ public final class EasyHopper {
                 || b instanceof NoteBlock || b instanceof DiodeBlock || b instanceof ComposterBlock;
     }
 
-    public static boolean holdsTarget(LocalPlayer p) {
+    public static boolean holdsTarget(Player p) {
         Config c = Config.get();
         return c.isTargetItem(p.getMainHandItem()) || c.isTargetItem(p.getOffhandItem());
     }

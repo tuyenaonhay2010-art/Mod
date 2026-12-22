@@ -40,7 +40,8 @@ final class StyledWidgets {
             this.on = on;
         }
 
-        public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        @Override
+        protected void renderContents(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
             Font font = Minecraft.getInstance().font;
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             if (look == Look.PANEL) {
@@ -60,6 +61,7 @@ final class StyledWidgets {
             boolean hov = active && isHoveredOrFocused();
             Component msg = getMessage();
             if (look == Look.SWITCH) {
+                g.fill(x, y, x + w, y + h, 0xFF161616); // phủ nền nút mặc định
                 boolean state = on != null && on.getAsBoolean();
                 int ty = y + (h - 9) / 2;
                 g.fill(x, ty, x + 19, ty + 9, state ? 0xFF3DDC5A : 0xFF6A6A6A);
